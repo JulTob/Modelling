@@ -1,0 +1,84 @@
+---
+title: "Tarificación de la cartera de auto Cox07"
+subtitle: "Borrador de trabajo del caso 3"
+---
+
+## Resumen
+
+*Completar tras comparar los modelos. Indicar la pregunta, la población, el criterio de evaluación y la limitación principal.*
+
+**Palabras clave** · severidad, exposición, prima pura, GLM.
+
+## Introducción y antecedentes
+
+El caso 2 estudió la frecuencia de partes. Para presupuestar siniestralidad necesitamos expresar el riesgo en euros. Un cliente puede presentar varios partes durante una anualidad y sus importes pueden ser muy diferentes. Antes de comparar tarifas, fijamos qué unidad corresponde a cada modelo.
+
+## Objetivo y preguntas de investigación
+
+La pregunta central es si las tres vías de estimar coste anual conducen a primas comparables para una misma ficha. El equipo debe acordar qué divergencia sería relevante en euros y si dará prioridad a la calibración de la cartera o a la precisión por segmento.
+
+## Datos y metodología
+
+```{r}
+#| label: preparar
+source("R/analisis.R")
+datos <- leer_datos()
+resultado <- evaluar_severidad(datos)
+knitr::kable(data.frame(
+  Unidad = c("Póliza", "Póliza-año", "Parte"),
+  Observaciones = c(nrow(datos$cartera), nrow(datos$anual), nrow(datos$partes))
+))
+```
+
+Conservamos las anualidades sin partes al unir los importes al panel. La severidad se estima sobre partes de coste positivo. Reservamos pólizas completas para evitar que años del mismo cliente aparezcan tanto en ajuste como en evaluación.
+
+## Resultados exploratorios
+
+### P1 · Coste por parte
+
+El ejemplo ajusta una Gamma con enlace log. En las pólizas reservadas el error absoluto medio es de **`r round(resultado$mae)` € por parte**. Al cambiar la fórmula en el archivo R, esta cifra y la figura se recalculan juntas.
+
+```{r}
+#| label: fig-calibracion
+#| fig-cap: "Coste medio observado y estimado en reserva. La diagonal indica coincidencia de ambas medias."
+r <- resultado$reserva
+medias <- aggregate(cbind(coste_k, estimado) ~ tipo_vehiculo, r, mean)
+limites <- range(0, medias$estimado, medias$coste_k) * 1.2
+plot(medias$estimado, medias$coste_k, xlim = limites, ylim = limites,
+     xlab = "Estimación media por parte (€)", ylab = "Media observada (€)",
+     pch = 19, col = "steelblue")
+abline(0, 1, lty = 2)
+text(medias$estimado, medias$coste_k, medias$tipo_vehiculo, pos = 3)
+```
+
+*Para editar:* elegid un tipo de vehículo por encima o por debajo de la diagonal. Comprobad cuántos partes lo respaldan y si un solo parte caro cambia la interpretación.
+
+### P2 · Distribución y escala
+
+*Comparar Gamma, inversa gaussiana y lognormal sobre la misma reserva. Documentar la vuelta a euros y revisar los errores en la cola.*
+
+### P3 · Tres vías para la prima anual
+
+*Incorporar la frecuencia aprobada del caso 2. Comparar frecuencia × severidad, dos partes y Tweedie por cliente y en agregado usando la misma exposición.*
+
+### P4 · Historial y bonus-malus
+
+*Estimar el efecto añadido del nivel previo sobre la ficha. Documentar cómo se evita usar información posterior y cómo se valida el peso del historial.*
+
+### P5 · Cartera viva
+
+*Definir la renovación y los cinco perfiles. Explicar qué incertidumbre recoge el intervalo de la media y cuál el intervalo del coste futuro.*
+
+## Discusión, conclusiones y limitaciones
+
+*Indicar qué comparaciones sostienen la recomendación, qué segmentos tienen poca evidencia y qué supuesto cambiaría el presupuesto. Completar el resumen y la autoría cuando haya acuerdo del equipo.*
+
+## Referencias
+
+[Enunciado y ruta de las cinco preguntas](https://asunmayoral.github.io/GLM/caso3/caso3_continuas_positivas.html#sec-u36) · [Plantilla de artículo de la asignatura](https://github.com/asunmayoral/GLM/blob/1c004b9462a380044803dd110df760d3adf40780/evaluacion/plantillas/Plantilla_articulo_cientifico.qmd)
+
+## Anexo de reproducibilidad
+
+```{r}
+sessionInfo()
+```

@@ -1,0 +1,8 @@
+name: cox07
+channels:
+  - conda-forge
+dependencies:
+  - r-base
+  - r-knitr
+  - r-rmarkdown
+  - quarto

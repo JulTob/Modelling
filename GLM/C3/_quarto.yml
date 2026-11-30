@@ -1,0 +1,11 @@
+project:
+  type: default
+  render:
+    - informe.qmd
+lang: es
+format:
+  html:
+    toc: true
+    code-fold: true
+    code-tools: true
+    embed-resources: true
