@@ -24,4 +24,4 @@ Completar los nombres y fechas en la reunión. Los hitos siguientes son una prop
 | ☐ P5 · Financiera | Documentar escenario de renovación, cinco fichas e intervalos de estimación y predicción | Tarifa P3 y correcciones P4 |
 | ☐ Integración | Acordar hipótesis y criterios antes de elegir modelo; usar P3 como hilo del artículo; revisar reproducibilidad, limitaciones y defensa | Resultados y revisiones cruzadas |
 
-[Abrir el laboratorio Cox07 en Colab](https://colab.research.google.com/github/JulTob/Modelling/blob/main/GLM/C3/Caso3_cox07.ipynb) · [Plantilla del artículo científico](https://github.com/asunmayoral/GLM/blob/1c004b9462a380044803dd110df760d3adf40780/evaluacion/plantillas/Plantilla_articulo_cientifico.qmd)
+[Abrir el laboratorio Cox07 en Colab](https://colab.research.google.com/github/JulTob/Modelling/blob/main/GLM/C3/Gu%C3%ADa_Caso3_Cox07.ipynb) · [Plantilla del artículo científico](https://github.com/asunmayoral/GLM/blob/1c004b9462a380044803dd110df760d3adf40780/evaluacion/plantillas/Plantilla_articulo_cientifico.qmd)

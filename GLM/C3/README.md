@@ -2,7 +2,7 @@
 
 Puedes trabajar en Codex desde esta carpeta. Edita [el artículo](informe.qmd) para cambiar el texto, las tablas y las figuras. Edita [el análisis](R/analisis.R) para cambiar la preparación de datos o la fórmula del modelo. El documento llama al script en cada renderizado. El archivo [Cox07.Rproj](Cox07.Rproj) permite abrir la misma carpeta en RStudio.
 
-**Para leer el borrador**, abre [el PDF](informe.pdf) en GitHub o descarga [el HTML](informe.html) y ábrelo en tu navegador. El HTML incorpora la figura y permite desplegar el código. El [laboratorio de Colab](https://colab.research.google.com/github/JulTob/Modelling/blob/main/GLM/C3/Caso3_cox07.ipynb) conserva los controles interactivos de P1–P5. El reparto de responsabilidades está en [la agenda](Organizacion_Cox07.md).
+**Para leer el borrador**, abre [el PDF](informe.pdf) en GitHub o descarga [el HTML](informe.html) y ábrelo en tu navegador. El HTML incorpora la figura y permite desplegar el código. El [laboratorio de Colab](https://colab.research.google.com/github/JulTob/Modelling/blob/main/GLM/C3/Gu%C3%ADa_Caso3_Cox07.ipynb) conserva los controles interactivos de P1–P5. El reparto de responsabilidades está en [la agenda](Organizacion_Cox07.md).
 
 ## Qué tomamos de los proyectos anteriores
 
