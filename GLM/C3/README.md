@@ -1,5 +1,7 @@
 # Caso 3 de Cox07 · Taller de escritura y análisis
 
+[![Abrir la guía en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JulTob/Modelling/blob/main/GLM/C3/Gu%C3%ADa_Caso3_Cox07.ipynb) **Guía de estudio y laboratorio del Caso 3.** GitHub no muestra el cuaderno en su visor porque pesa demasiado: ábrelo con este botón y elige un entorno R.
+
 Puedes trabajar en Codex desde esta carpeta. Edita [el artículo](informe.qmd) para cambiar el texto, las tablas y las figuras. Edita [el análisis](R/analisis.R) para cambiar la preparación de datos o la fórmula del modelo. El documento llama al script en cada renderizado. El archivo [Cox07.Rproj](Cox07.Rproj) permite abrir la misma carpeta en RStudio.
 
 **Para leer el borrador**, abre [el PDF](informe.pdf) en GitHub o descarga [el HTML](informe.html) y ábrelo en tu navegador. El HTML incorpora la figura y permite desplegar el código. El [laboratorio de Colab](https://colab.research.google.com/github/JulTob/Modelling/blob/main/GLM/C3/Gu%C3%ADa_Caso3_Cox07.ipynb) conserva los controles interactivos de P1–P5. El reparto de responsabilidades está en [la agenda](Organizacion_Cox07.md).
@@ -9,7 +11,7 @@ Puedes trabajar en Codex desde esta carpeta. Edita [el artículo](informe.qmd) p
 | Referencia | Cómo se aplica aquí |
 |---|---|
 | [Caso 1 de Cox07](../C1/Caso1_Cox07.ipynb) | Separamos interpretación y evaluación. La figura de calibración usa pólizas reservadas para confrontar costes observados y estimados. |
-| [Caso 2 de Cox07](../C2/Caso2_Cox07.ipynb) | Conservamos la exposición por póliza-año. El artículo enlaza la frecuencia del caso 2 con el coste por parte de P1. Queda incorporar la tarifa de frecuencia aprobada por el equipo. |
+| [Caso 2 de Cox07](../C2/Caso2_Cox07.ipynb) | Conservamos la exposición por póliza-año. El artículo enlaza la frecuencia del caso 2 con el coste por parte de P1. La guía fija la frecuencia como pide la unidad 3.3: binomial negativa sobre `n_partes_anual` con `offset(log(expo_anual))`. |
 | [Plantilla de artículo del curso](https://github.com/asunmayoral/GLM/blob/1c004b9462a380044803dd110df760d3adf40780/evaluacion/plantillas/Plantilla_articulo_cientifico.qmd) | Usamos su estructura de investigación y el anexo reproducible. P1 incluye un ejemplo ejecutable. P2–P5 contienen preguntas de trabajo que irá desarrollando cada responsable. |
 
 ## Trabajar en la terminal de Codex
